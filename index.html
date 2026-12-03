@@ -79,6 +79,10 @@ input[type=range]{width:100%;accent-color:#0a1c6e;padding:0;border:0;margin:10px
 .tcard small{font-style:normal;font-weight:600;font-size:12px;opacity:.85}
 .qbox{border-left:4px solid var(--ink);padding:4px 0 4px 12px;margin:0 0 12px;font-size:16px;font-weight:600;line-height:1.4}
 .qbox b{display:block;font-size:13px;color:#c2410c}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.terms input{margin:0}
+.fillrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0 14px;font-weight:600}
+.fillrow input{margin:0;width:140px;flex:none}
 .grp{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
 .grp b{display:block;font-size:15px;margin-bottom:2px}
 .grp span{color:var(--mute)}
@@ -193,7 +197,7 @@ const R3=[
 const probText=()=>S.pick===-1?S.own:(R2[S.pick]?R2[S.pick].t:"");
 const KEY="nuoicay84x";
 const freshT=()=>({name:"",prob:"",depts:[],mem:[0,1,2].map(()=>({n:"",c:-1,roles:[],str:"",pts:0})),months:6,shareWhy:"",failIf:"",failDo:"",scText:[],open:-1,sent:false,err:""});
-const fresh=()=>({O:{mssv:"",l1:"",l2:"",l3:"",sent:false,err:""},T:freshT(),sent:false,v:"welcome",name:"",i:0,ans:null,sprout:0,likes:[],skips:0,pick:null,own:"",r3:[],why:""});
+const fresh=()=>({O:{mssv:"",q1:"",q2:"",q3:"",role:"",learn:"",t1:"",t2:"",t3:"",sent:false,err:""},T:freshT(),sent:false,v:"welcome",name:"",i:0,ans:null,sprout:0,likes:[],skips:0,pick:null,own:"",r3:[],why:""});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v)S=Object.assign(fresh(),s);S.T=Object.assign(freshT(),S.T||{});if(!Array.isArray(S.T.depts))S.T.depts=[];S.T.mem=(S.T.mem||[]).map(m=>Object.assign({n:"",c:-1,roles:[],str:"",pts:0},m));if(!Array.isArray(S.T.scText))S.T.scText=[];if(S.T.mem.length<3)S.T=freshT();S.O=Object.assign(fresh().O,S.O||{});if(S.v==="welcome")S.v="home"}catch(e){}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -254,13 +258,18 @@ function render(){
     <button class="game" data-nav="#cay"><span class="n">1</span><span>Cây của mình<small>Phần 1 · Gieo hạt, ra trái, bén rễ cùng vấn đề bạn quan tâm</small></span></button>
     <button class="game home2" data-nav="#doi"><span class="n">2</span><span>Lập đội<small>Phần 2 · Tìm người cùng quan tâm và cùng viết bản cam kết đội</small></span></button>
     <button class="game home2" data-nav="#vuon"><span class="n">3</span><span>Vườn chung<small>Xem cây và các đội của cả lớp</small></span></button>
-    <button class="game home2" data-nav="#ra"><span class="n">4</span><span>Check out<small>Cuối buổi · Ghi lại 3 điều bạn học được hôm nay</small></span></button></div>`;
+    <button class="game home2" data-nav="#ra"><span class="n">4</span><span>Check out<small>Cuối buổi · Nhìn lại vai trò của mình</small></span></button></div>`;
   }else if(v==="out"){const O=S.O;
-    if(O.sent)o=`<p class="eb">Check out</p><h2>Cảm ơn ${esc(S.name||"bạn")} đã tham gia Workshop 1</h2><div class="sum"><p><b>3 điều bạn học được hôm nay</b><span class="tm">1. ${esc(O.l1)}</span><span class="tm">2. ${esc(O.l2)}</span><span class="tm">3. ${esc(O.l3)}</span></p></div><p class="mute">Hẹn gặp bạn ở các workshop tiếp theo của 84X Connect.</p>`;
-    else o=`<p class="eb">Check out</p><h2>Trước khi ra về</h2><p class="mute">Kiểm tra lại thông tin và ghi lại 3 điều bạn học được trong buổi hôm nay.</p>
+    if(O.sent)o=`<p class="eb">Check out</p><h2>Cảm ơn ${esc(S.name||"bạn")} đã tham gia Workshop 1</h2><div class="sum"><p><b>Vai trò của mình hôm nay</b>${esc(O.q1)}</p><p><b>Điều bất ngờ từ đồng đội</b>${esc(O.q2)}</p><p><b>Đội đang thiếu</b>${esc(O.q3)}</p><p><b>Vai trò muốn nhận</b>${esc(O.role)}</p><p><b>Điều mới học được</b>${esc(O.learn)}</p><p><b>Ba thuật ngữ</b>${[O.t1,O.t2,O.t3].map(esc).join(" · ")}</p></div><p class="mute">Hẹn gặp bạn ở các workshop tiếp theo của 84X Connect.</p>`;
+    else o=`<p class="eb">Check out</p><h2>Nhìn lại vai trò của mình</h2><p class="mute">Trả lời ngắn gọn, rồi bấm Check out để rời buổi học.</p>
     <label for="on">Họ và tên</label><input id="on" data-o="name" maxlength="40" value="${esc(S.name)}" placeholder="Họ và tên đầy đủ">
     <label for="om">Mã số sinh viên</label><input id="om" data-o="mssv" maxlength="20" inputmode="numeric" value="${esc(O.mssv)}" placeholder="Ví dụ: 2274802010123">
-    ${[1,2,3].map(i=>`<label for="ol${i}">Điều thứ ${i} bạn học được</label><textarea id="ol${i}" data-o="l${i}" maxlength="200" style="min-height:64px" placeholder="${["Ví dụ: startup bắt đầu khi founder hiểu rõ vấn đề mình muốn giải quyết","Ví dụ: mỗi đội đều đi qua giai đoạn bất đồng","Ví dụ: cam kết và chia lợi ích cần thống nhất từ đầu"][i-1]}">${esc(O["l"+i])}</textarea>`).join("")}
+    <label for="oq1">1. Trong phần lập đội, mình đã đóng vai gì? Có đúng với màu thẻ không?</label><textarea id="oq1" data-o="q1" maxlength="200" style="min-height:64px" placeholder="Ví dụ: mình làm phần kết nối, đúng với thẻ đỏ">${esc(O.q1)}</textarea>
+    <label for="oq2">2. Ai trong đội đã làm điều mình không ngờ tới?</label><textarea id="oq2" data-o="q2" maxlength="200" style="min-height:64px" placeholder="Ví dụ: bạn Minh chia lợi ích rất công bằng">${esc(O.q2)}</textarea>
+    <label for="oq3">3. Đội mình đang thiếu vai trò nào?</label><input id="oq3" data-o="q3" maxlength="100" value="${esc(O.q3)}" placeholder="Ví dụ: công nghệ">
+    <label for="orl">4. Nếu đi tiếp cùng đội, mình muốn nhận vai trò gì?</label><input id="orl" data-o="role" maxlength="60" value="${esc(O.role)}" placeholder="Ví dụ: kinh doanh và đối tác">
+    <label for="onew">5. Một điều mới bạn học được hôm nay</label><textarea id="onew" data-o="learn" maxlength="200" style="min-height:64px" placeholder="Ví dụ: startup chỉ thật sự hình thành khi có cam kết">${esc(O.learn)}</textarea>
+    <label>6. Ba thuật ngữ bạn nhớ nhất</label><div class="terms">${[1,2,3].map(i=>`<input data-o="t${i}" maxlength="40" value="${esc(O["t"+i])}" placeholder="Thuật ngữ ${i}" aria-label="Thuật ngữ ${i}">`).join("")}</div>
     ${O.err?`<div class="fb" style="background:#ffe4e6;margin-bottom:10px">${esc(O.err)}</div>`:""}<button id="osend" style="width:100%">Check out</button>`;
   }else if(v==="intro"){
     o=`<p class="eb">Trò chơi 1</p><h2>Nuôi cây founder</h2><p>Mỗi founder bắt đầu từ một hạt giống: vấn đề mình muốn giải quyết. Cây của bạn lớn lên qua ba lượt.</p>
@@ -479,16 +488,16 @@ function sendTeam(btn){const T=S.T,f=CFG.form2;
 const CFG={
   formId:"1FAIpQLSftHZ3aXbv7HSMm7DnrMcC2sw0o_N5M8eBglXDfxWPHpcTc3g",
   entries:["557465747","585359938","1478473324","7784059","1217732100","1645044414","1880903730","274174769","162784162"], /* entry.ID của 9 câu A..I, theo thứ tự */
-  form3:{id:"",entries:["","","","",""]}, /* Form check out: Họ tên, MSSV, Điều 1, Điều 2, Điều 3 */
+  form3:{id:"",entries:["","","","","","","",""]}, /* Form check out: Họ tên, MSSV, Vai trò hôm nay, Điều bất ngờ, Đội đang thiếu, Vai muốn nhận, Điều mới học, Ba thuật ngữ */
   form2:{id:"",entries:["","","","","","","",""]}, /* Form phiếu đội: 8 câu */
   csv2:"", /* link CSV của Sheet phiếu đội */
   csv:"https://docs.google.com/spreadsheets/d/e/2PACX-1vSOIwCLiCKH9ntwLmG8LktLLuWvxsdM5LdvCK5RUgEt6sbLAm-DXi8-l5HmwXhU-c0n8Q2QlTMCW3Y_/pub?gid=1506925507&single=true&output=csv" /* link CSV từ Tệp > Chia sẻ > Xuất bản lên web */
 };
 function sendOut(btn){const O=S.O,f=CFG.form3;
-  O.err=!S.name.trim()?"Bạn nhập họ và tên nhé.":!O.mssv.trim()?"Bạn nhập mã số sinh viên nhé.":(!O.l1.trim()||!O.l2.trim()||!O.l3.trim())?"Bạn ghi đủ 3 điều đã học được nhé.":"";
+  O.err=!S.name.trim()?"Bạn nhập họ và tên nhé.":!O.mssv.trim()?"Bạn nhập mã số sinh viên nhé.":(!O.q1.trim()||!O.q2.trim()||!O.q3.trim()||!O.role.trim()||!O.learn.trim())?"Bạn trả lời đủ các câu nhé.":(!O.t1.trim()||!O.t2.trim()||!O.t3.trim())?"Bạn ghi đủ 3 thuật ngữ nhé.":"";
   if(O.err){save();render();return}
   if(!f.id||f.entries.some(e=>!e)){btn.textContent="Check out chưa mở, hỏi trainer nhé";return}
-  const vals=[S.name.trim(),O.mssv.trim(),O.l1.trim(),O.l2.trim(),O.l3.trim()],body=new URLSearchParams();f.entries.forEach((e,i)=>body.append("entry."+String(e).replace(/^entry\./,""),vals[i]));
+  const vals=[S.name.trim(),O.mssv.trim(),O.q1.trim(),O.q2.trim(),O.q3.trim(),O.role.trim(),O.learn.trim(),[O.t1,O.t2,O.t3].map(x=>x.trim()).join(", ")],body=new URLSearchParams();f.entries.forEach((e,i)=>body.append("entry."+String(e).replace(/^entry\./,""),vals[i]));
   btn.disabled=true;btn.textContent="Đang gửi…";
   fetch(`https://docs.google.com/forms/d/e/${f.id}/formResponse`,{method:"POST",mode:"no-cors",body}).then(()=>{O.sent=true;O.err="";save();render()}).catch(()=>{btn.disabled=false;btn.textContent="Chưa gửi được, bấm để thử lại"})}
 function sendTree(btn){
