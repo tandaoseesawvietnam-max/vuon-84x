@@ -1,0 +1,589 @@
+<title>Vườn Founder 84X</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a bright workshop game for students, 84X brand
+   IDEA a morning garden where your seed grows into a tree
+   PICTURE the founder tree: sprout in round 1, a big tree with coloured leaves in round 2, roots in round 3
+   COLOUR morning sky blue to warm horizon, green grass, brown soil, navy ink, yellow, teal, pink
+   TYPE Be Vietnam Pro 800 italic display + Be Vietnam Pro text
+   LAYOUT one column max 520px: tree on top, the round card below; same on laptop and phone */
+:root{color-scheme:light;--ink:#0a1c6e;--mute:#3d4f8f;--y:#FFDE59;--m:#5FE8CF;--p:#FF9EC7;--card:rgba(255,255,255,.88);--line:rgba(10,28,110,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,#9fd8ff 0%,#cdeeff 38%,#fff3dc 70%,#ffe2b8 100%);background-attachment:fixed;color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding-block:8px calc(env(safe-area-inset-bottom,0px) + 24px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:calc(env(safe-area-inset-top,0px) + 12px) 4px;padding-left:max(16px,2vw,env(safe-area-inset-left,0px));padding-right:max(16px,2vw,env(safe-area-inset-right,0px))}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.6);border-radius:14px;padding:4px;margin-left:auto}
+.tabs a{display:flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.tabs a.on{background:var(--ink);color:#fff}
+#garden{height:calc(100svh - 64px - env(safe-area-inset-top,0px));display:flex;flex-direction:column}
+.ghead{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:6px;padding-left:max(16px,2vw,env(safe-area-inset-left,0px));padding-right:max(16px,2vw,env(safe-area-inset-right,0px))}
+.ghead h2{margin:0;font-style:italic;font-size:clamp(22px,3vw,40px);letter-spacing:-.02em;flex:1}
+.gstats{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}
+.gstats b{font-size:clamp(20px,2.4vw,32px);font-weight:800;margin-right:5px;font-variant-numeric:tabular-nums}
+.gstats span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.gstats i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.gst{font-size:13px;color:var(--mute);width:100%}
+.gfig{position:relative;flex:1}
+.gfig svg{position:absolute;inset:0;width:100%;height:100%}
+.t{cursor:pointer}
+.t:focus,.t:focus-visible{outline:none}
+.t:focus-visible .lbl{text-decoration:underline}
+.quote{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:min(980px,92%);background:rgba(255,255,255,.97);border-radius:24px;padding:24px 28px;box-shadow:0 12px 40px rgba(10,28,110,.18)}
+.quote .nm{font-weight:600;color:#c2410c;margin:0 0 6px;font-size:17px;padding-right:80px}
+.quote .s{font-weight:800;font-style:italic;font-size:clamp(20px,2.6vw,38px);line-height:1.25;margin:0 0 10px}
+.quote .meta{color:var(--mute);font-size:15px;margin:0}
+.quote button{position:absolute;top:12px;right:12px;min-height:44px;background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.gmsg{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:rgba(255,255,255,.92);border-radius:18px;padding:16px 22px;text-align:center;width:min(560px,90%);font-size:17px}
+.sent{background:#e3f8ee;border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--ink)}
+.brand img{height:26px;width:auto;flex:none}
+.brand{flex:none}
+[hidden]{display:none!important}
+.tname{font-weight:800;font-style:italic;font-size:28px;line-height:1.15;margin:4px 0 10px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chip{min-height:36px;padding:6px 12px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-size:14px;font-weight:600}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rl{background:#fff6d6;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.rl summary{cursor:pointer;font-weight:600}
+.rl p{margin:6px 0 0}
+.opt.cm small{display:block;font-weight:400;font-size:13px;opacity:.85;margin-top:2px}
+.opt.right[disabled]{opacity:1}
+.story{background:#fff6d6;border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;line-height:1.4;margin-bottom:12px}
+.game.home2{background:#fff;border:1.5px solid var(--line)}
+.blk{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.blk label{display:block;margin-bottom:6px}
+.big{font-weight:800;font-style:italic;font-size:30px;line-height:1.1}
+input[type=range]{width:100%;accent-color:#0a1c6e;padding:0;border:0;margin:10px 0 0;min-height:32px}
+.share{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.srows{flex:1;display:grid;gap:6px;min-width:180px}
+.srow{display:grid;grid-template-columns:12px 1fr 40px 32px 40px;gap:8px;align-items:center;font-size:15px}
+.srow i{width:12px;height:12px;border-radius:50%}
+.srow b{text-align:center;font-variant-numeric:tabular-nums}
+.pm{min-height:40px;padding:0;font-size:20px;line-height:1}
+.fill{margin:8px 0 4px;font-weight:600}
+.blk input{margin:4px 0 6px}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin:6px 0 12px}
+.tcard{min-height:110px;border-radius:14px;background:repeating-linear-gradient(45deg,#0a1c6e 0 10px,#142a8a 10px 20px);color:#fff;font-weight:800;font-style:italic;font-size:15px;padding:6px 4px;border:3px solid #FFDE59}
+.tcard.done{background:#e3f8ee;color:#0a1c6e;border-color:#2EC4B6}
+.clock{font-weight:800;font-size:26px;font-variant-numeric:tabular-nums;min-width:90px;text-align:right}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:1.5px solid var(--line);padding:10px 12px;min-height:84px}
+.dcard b{font-size:15px}
+.dcard small{font-weight:400;font-size:12.5px;opacity:.85;line-height:1.35}
+.dcard.on{background:var(--m);border-color:var(--ink)}
+.tcard span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tcard small{font-style:normal;font-weight:600;font-size:12px;opacity:.85}
+.qbox{border-left:4px solid var(--ink);padding:4px 0 4px 12px;margin:0 0 12px;font-size:16px;font-weight:600;line-height:1.4}
+.qbox b{display:block;font-size:13px;color:#c2410c}
+.grp{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.grp b{display:block;font-size:15px;margin-bottom:2px}
+.grp span{color:var(--mute)}
+.grp.me{border-color:var(--ink);background:#fff6d6}
+.mem{display:grid;gap:6px;margin:6px 0 10px}
+.mem input{margin:0}
+.cols{display:flex;gap:8px;flex-wrap:wrap}
+.cdot{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.cdot.on{box-shadow:0 0 0 3px var(--ink)}
+.mrole{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.mrole input{margin:6px 0 0}
+.mh,.tm{display:flex;align-items:center;gap:8px}
+.mh i,.tm i{width:14px;height:14px;border-radius:50%;flex:none}
+.sum{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.sum p{margin:0 0 10px}
+.sum b{display:block;font-size:13px;color:#c2410c}
+.tm{margin:2px 0}
+
+@media(max-width:600px){.tabs{width:100%;margin-left:0}.tabs a{flex:1;justify-content:center;padding:6px 4px;font-size:12.5px}}
+.steps{display:flex;gap:6px}
+.steps i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--ink)}
+.fig{position:relative;height:min(40svh,320px);margin:8px 0 4px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(10,28,110,.10)}
+h1{font-weight:800;font-style:italic;font-size:clamp(34px,9vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-weight:800;font-size:22px;line-height:1.2;margin:0 0 8px}
+.eb{color:#c2410c;font-weight:600;font-size:15px;margin:0 0 6px}
+p{margin:0 0 12px}
+.mute{color:var(--mute);font-size:14px}
+.who{font-weight:800;font-size:18px;margin-bottom:4px}
+.tagx{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-bottom:10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 16px;font-weight:600;color:#0a1c6e;background:var(--y);transition:transform .1s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button[disabled]{opacity:.45;cursor:default}
+.opts{display:grid;gap:10px;margin-top:6px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1.5px solid var(--line)}
+.opt .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.opt.right{background:var(--m)}
+.opt.wrong{background:#eef1f8;color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>button{flex:1}
+.game{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;min-height:72px}
+.game .n{font-weight:800;font-style:italic;font-size:30px;width:36px;flex:none}
+.game small{display:block;font-weight:400;font-size:13px;opacity:.8}
+input,textarea{width:100%;font:inherit;font-size:16px;color:#0a1c6e;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0 14px}
+textarea{min-height:96px;resize:vertical}
+label{font-weight:600;font-size:15px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff6d6;font-size:15px}
+.fb b{color:var(--ink)}
+.prob{font-size:20px;font-weight:600;line-height:1.35;min-height:84px;margin:8px 0 14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%}
+.bars{display:grid;gap:8px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:96px 1fr 24px;gap:10px;align-items:center;font-size:14px}
+.bar div{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar div i{display:block;height:100%}
+.final{font-size:22px;font-weight:800;font-style:italic;line-height:1.3;margin:6px 0 12px}
+.pick{display:grid;gap:8px;max-height:240px;overflow:auto;margin:8px 0 12px}
+.pick button{background:#fff;border:1.5px solid var(--line);text-align:left;font-weight:400;font-size:15px}
+.pick button.sel{background:var(--y);font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.grow{animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+
+<div class="topbar"><a href="#home" class="brand" aria-label="Trang chính" style="text-decoration:none"><img src="data:image/png;base64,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" alt="84X"><span class="cn2">CONNECT</span></a>
+  <nav class="tabs"><a href="#cay" id="tCay">Cây của mình</a><a href="#doi" id="tDoi">Lập đội</a><a href="#vuon" id="tVuon">Vườn chung</a><a href="#ra" id="tRa">Check out</a></nav></div>
+<div class="wrap" id="mine">
+  <div class="top"><span id="who"></span><div class="steps" id="steps"></div></div>
+  <div class="fig" id="fig"><svg id="tree" viewBox="0 0 360 320" preserveAspectRatio="xMidYMid meet" aria-label="Cây founder của bạn"></svg></div>
+  <div class="card" id="card"></div>
+</div>
+<section id="garden" hidden>
+  <div class="ghead"><h2>Vườn chung của lớp</h2><div class="gstats" id="gstats"></div><div class="gst" id="gst">Đang tải vườn</div></div>
+  <div class="gfig" id="gfig"><svg id="gsvg" aria-label="Vườn chung"></svg><div class="gmsg" id="gmsg" hidden></div><div class="quote" id="gq" hidden></div></div>
+</section>
+
+<script>
+{
+const DIR={lai:{name:"Nhìn lại",c:"#FFC928",d:"Vấn đề bạn từng trải qua"},quanh:{name:"Nhìn quanh",c:"#2EC4B6",d:"Vấn đề của người xung quanh"},toi:{name:"Nhìn tới",c:"#FF7EB6",d:"Vấn đề của tương lai"}};
+const R1=[
+ {who:"Sara Blakely · Spanx",t:"Chuẩn bị đi dự tiệc, Sara không tìm được đồ lót nào vừa vặn để mặc dưới chiếc quần trắng. Cô tự cắt phần chân của quần tất và nảy ra ý tưởng sản phẩm.",a:"lai",e:"Vấn đề đến từ chính trải nghiệm của Sara. Đây là hướng nhìn lại."},
+ {who:"Yvon Chouinard · Patagonia",t:"Yvon làm đinh leo núi bằng thép. Ông nhận ra những vách đá ông yêu thích đang bị chính sản phẩm của mình làm hư hại, nên chuyển sang thiết kế dụng cụ không phá vách đá.",a:"quanh",e:"Yvon nhìn thấy tác động lên thiên nhiên và cộng đồng leo núi quanh mình. Đây là hướng nhìn quanh."},
+ {who:"Reed Hastings · Netflix",t:"Theo lời kể của Reed, ông từng phải trả 40 USD tiền phạt vì trả băng phim trễ hạn. Ông tự hỏi: sao không có cách thuê phim mà không bị phạt?",a:"lai",e:"Câu chuyện bắt đầu từ một trải nghiệm khó chịu của chính Reed. Đây là hướng nhìn lại. (Người đồng sáng lập Marc Randolph kể câu chuyện này khác đi.)"},
+ {who:"Alexandr Wang · Scale AI",t:"Năm 2016, Alexandr thấy các công ty AI sẽ cần một lượng rất lớn dữ liệu được gán nhãn chính xác. Anh rời trường để xây hạ tầng dữ liệu cho làn sóng đó.",a:"toi",e:"Alexandr nhìn vào nhu cầu sẽ lớn dần trong tương lai. Đây là hướng nhìn tới."},
+ {who:"Seesaw Vietnam",t:"Founder thấy nhiều người quanh mình gặp khó khăn về sức khỏe tinh thần, chưa đến mức rối loạn nhưng thiếu một nơi để chia sẻ và chăm sóc bản thân.",a:"quanh",e:"Vấn đề đến từ những người xung quanh founder. Đây là hướng nhìn quanh."},
+ {who:"Minh · Tình huống giả định",t:"Minh là sinh viên năm 3. Minh đọc rằng Việt Nam đang già hóa dân số nhanh, và nghĩ đến việc vài năm nữa sẽ có rất nhiều người cao tuổi cần được chăm sóc tại nhà.",a:"toi",e:"Minh nhìn vào một xu hướng sẽ ảnh hưởng đến xã hội trong tương lai. Đây là hướng nhìn tới.",fake:1}
+];
+const R2=[
+ {t:"Mình hay trì hoãn và khó giữ thói quen học tập đều đặn.",d:"lai"},
+ {t:"Bạn bè quanh mình căng thẳng nhưng ngại chia sẻ với ai.",d:"quanh"},
+ {t:"Dân số già hóa nhanh, người cao tuổi cần được chăm sóc nhiều hơn.",d:"toi"},
+ {t:"Mình từng loay hoay rất lâu khi chọn ngành, chọn nghề.",d:"lai"},
+ {t:"Ông bà, bố mẹ gặp khó khăn khi dùng các dịch vụ số.",d:"quanh"},
+ {t:"AI thay đổi nhiều nghề, người trẻ cần học kỹ năng mới liên tục.",d:"toi"},
+ {t:"Mình khó cân bằng giữa việc học, làm thêm và nghỉ ngơi.",d:"lai"},
+ {t:"Sinh viên ở trọ khó tìm bữa ăn lành mạnh với giá hợp lý.",d:"quanh"},
+ {t:"Thời tiết cực đoan ngày càng ảnh hưởng đến cuộc sống đô thị.",d:"toi"},
+ {t:"Mình thấy áp lực khi so sánh bản thân trên mạng xã hội.",d:"lai"},
+ {t:"Rác thải nhựa nhiều quanh khu ký túc xá và quán ăn.",d:"quanh"},
+ {t:"Thông tin sai lệch lan rất nhanh trên mạng.",d:"toi"}
+];
+const R3=[
+ {q:"Vấn đề này liên quan đến ai?",o:["Chính mình","Người mình thương","Những người mình chưa quen","Thế hệ sau"]},
+ {q:"Điều gì cho bạn thấy đây là vấn đề có thật?",text:1,hint:"Ghi lại những gì bạn đã quan sát, nghe kể hoặc đọc được. Ví dụ: ba bạn cùng phòng từng nói…, mỗi tối mình thấy…, một bài báo cho biết…"},
+ {q:"Bạn hình dung mình sẽ theo đuổi vấn đề này trong bao lâu?",o:["Một học kỳ","Vài năm","Rất lâu, có thể nhiều năm nữa","Mình chưa hình dung được"]}
+];
+const probText=()=>S.pick===-1?S.own:(R2[S.pick]?R2[S.pick].t:"");
+const KEY="nuoicay84x";
+const freshT=()=>({name:"",prob:"",depts:[],mem:[0,1,2].map(()=>({n:"",c:-1,roles:[],str:"",pts:0})),months:6,shareWhy:"",failIf:"",failDo:"",scText:[],open:-1,sent:false,err:""});
+const fresh=()=>({O:{mssv:"",l1:"",l2:"",l3:"",sent:false,err:""},T:freshT(),sent:false,v:"welcome",name:"",i:0,ans:null,sprout:0,likes:[],skips:0,pick:null,own:"",r3:[],why:""});
+let S=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v)S=Object.assign(fresh(),s);S.T=Object.assign(freshT(),S.T||{});if(!Array.isArray(S.T.depts))S.T.depts=[];S.T.mem=(S.T.mem||[]).map(m=>Object.assign({n:"",c:-1,roles:[],str:"",pts:0},m));if(!Array.isArray(S.T.scText))S.T.scText=[];if(S.T.mem.length<3)S.T=freshT();S.O=Object.assign(fresh().O,S.O||{});if(S.v==="welcome")S.v="home"}catch(e){}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const card=document.getElementById("card"),svg=document.getElementById("tree");
+
+function rootDepth(){let d=S.r3.length;if(S.why.trim())d++;return d}
+function drawTree(){
+  if(S.v.startsWith("team")){drawTeam();return}
+  const G=200,cx=180,v=S.v,big=v.startsWith("r2")||v.startsWith("r3")||v==="end"||(v==="out"&&S.likes.length>0),sprouting=v==="r1";
+  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  let o=`<defs><linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a36"/><stop offset="1" stop-color="#5c3a22"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#fff7c2"/><stop offset=".55" stop-color="#ffd76a"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>`;
+  o+=`<circle cx="300" cy="52" r="46" fill="url(#sun)"/><circle cx="300" cy="52" r="20" fill="#ffe27a"/>`;
+  o+=`<g fill="#fff" opacity=".85"><ellipse cx="62" cy="48" rx="30" ry="11"/><ellipse cx="84" cy="40" rx="20" ry="11"/><ellipse cx="226" cy="92" rx="24" ry="8"/></g>`;
+  o+=`<path d="M0 ${G-18} Q90 ${G-44} 180 ${G-22} T360 ${G-26} V${G+4} H0Z" fill="#a9dc8f"/>`;
+  o+=`<rect x="0" y="${G-6}" width="360" height="14" fill="#6cc25a"/><rect x="0" y="${G+6}" width="360" height="120" fill="url(#soil)"/>`;
+  for(let k=0;k<30;k++)o+=`<path d="M${(rnd()*360).toFixed(0)} ${G-4} l2 -${(5+rnd()*7).toFixed(0)} l2 ${(4+rnd()*3).toFixed(0)}" stroke="#4fa846" stroke-width="2" fill="none"/>`;
+  for(let k=0;k<24;k++)o+=`<circle cx="${(rnd()*360).toFixed(0)}" cy="${(G+16+rnd()*96).toFixed(0)}" r="${(1.2+rnd()*1.8).toFixed(1)}" fill="rgba(255,236,200,.22)"/>`;
+  const rd=rootDepth();
+  for(let k=0;k<rd*3;k++){const L=16+rd*18+rnd()*14,ang=(k%2?1:-1)*(0.15+rnd()*1.15),x2=cx+Math.sin(ang)*L*1.2,y2=G+10+Math.cos(ang)*L*0.9,mx=cx+Math.sin(ang)*L*0.4+(rnd()-.5)*14;
+    o+=`<path d="M${cx} ${G+8} Q${mx.toFixed(1)} ${(G+10+L*0.5).toFixed(1)} ${x2.toFixed(1)} ${Math.min(y2,314).toFixed(1)}" stroke="#ffe08a" stroke-opacity="${(.7+rnd()*.3).toFixed(2)}" stroke-width="${Math.max(1.4,4-k*0.18).toFixed(1)}" fill="none" stroke-linecap="round"/>`}
+  const fruit=(x,y,c,r)=>`<g><path d="M${(x).toFixed(1)} ${(y-r*.9).toFixed(1)} q1 ${(-r*.45).toFixed(1)} ${(r*.35).toFixed(1)} ${(-r*.6).toFixed(1)}" stroke="#6b3f1f" stroke-width="${(r*.18).toFixed(1)}" fill="none" stroke-linecap="round"/><path d="M${(x+r*.15).toFixed(1)} ${(y-r*1.25).toFixed(1)} c${(r*.5).toFixed(1)} ${(-r*.35).toFixed(1)} ${(r*.9).toFixed(1)} 0 ${(r*.9).toFixed(1)} 0 c${(-r*.3).toFixed(1)} ${(r*.4).toFixed(1)} ${(-r*.7).toFixed(1)} ${(r*.3).toFixed(1)} ${(-r*.9).toFixed(1)} 0z" fill="#3f9e45"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${c}" stroke="rgba(10,28,110,.28)" stroke-width="1.2"/><ellipse cx="${(x-r*.35).toFixed(1)}" cy="${(y-r*.35).toFixed(1)}" rx="${(r*.28).toFixed(1)}" ry="${(r*.2).toFixed(1)}" fill="#fff" opacity=".7"/></g>`;
+  const leaf=(x,y,ang,c,sz)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(0)})"><path d="M0 0 C${sz*0.35} ${-sz*0.42} ${sz*0.85} ${-sz*0.4} ${sz} 0 C${sz*0.85} ${sz*0.4} ${sz*0.35} ${sz*0.42} 0 0Z" fill="${c}" stroke="rgba(10,28,110,.25)" stroke-width="1"/><path d="M2 0 L${sz*0.85} 0" stroke="rgba(10,28,110,.3)" stroke-width="1.2"/></g>`;
+  if(!big&&!(sprouting&&S.sprout>0)){
+    o+=`<ellipse cx="${cx}" cy="${G+2}" rx="13" ry="9" fill="#c98a4b"/><ellipse cx="${cx-3}" cy="${G-1}" rx="5" ry="3" fill="#e9b27a"/>`;
+    if(v==="welcome"||v==="intro"||v==="home"||v==="out")o+=`<text x="${cx}" y="${G-30}" text-anchor="middle" font-size="14" fill="#0a1c6e" opacity=".75">hạt giống của bạn</text>`;
+    svg.innerHTML=o;return}
+  if(!big){const h=24+S.sprout*14,top=G-h;
+    o+=`<path d="M${cx} ${G+6} C${cx-4} ${G-h*0.4} ${cx+4} ${G-h*0.7} ${cx} ${top}" stroke="#3fa34d" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    o+=leaf(cx,top+2,-150,"#7fd36b",22)+leaf(cx,top+2,-30,"#7fd36b",22);svg.innerHTML=o;return}
+  const n=S.likes.length,R=62+Math.min(n,12)*2.5,cy=G-96-n*1.5;
+  o+=`<path d="M${cx-14} ${G+8} C${cx-10} ${G-40} ${cx-8} ${cy+30} ${cx-4} ${cy} L${cx+4} ${cy} C${cx+8} ${cy+30} ${cx+10} ${G-40} ${cx+14} ${G+8}Z" fill="#7a4a2a"/>`;
+  o+=`<path d="M${cx-2} ${cy+40} Q${cx-30} ${cy+20} ${cx-46} ${cy+6}" stroke="#7a4a2a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M${cx+2} ${cy+30} Q${cx+30} ${cy+14} ${cx+44} ${cy-2}" stroke="#7a4a2a" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  const blobs=[[0,0,1],[-.62,.18,.72],[.62,.16,.72],[-.34,-.5,.7],[.36,-.48,.7],[0,.38,.66]];
+  blobs.forEach(([dx,dy,r],k)=>o+=`<circle cx="${(cx+dx*R).toFixed(1)}" cy="${(cy+dy*R).toFixed(1)}" r="${(r*R*.72).toFixed(1)}" fill="${k%2?"#5bbf52":"#4caf4a"}"/>`);
+  o+=`<circle cx="${cx-R*.3}" cy="${cy-R*.42}" r="${R*.28}" fill="#7fd36b" opacity=".6"/>`;
+  let t=11;const r2=()=>(t=t*16807%2147483647)/2147483647;
+  S.likes.forEach((li,k)=>{const a=r2()*Math.PI*2,d=Math.sqrt(r2())*R*.85,x=cx+Math.cos(a)*d*1.05,y=cy+Math.sin(a)*d*.8;
+    r2();o+=fruit(x,y,DIR[R2[li].d].c,10)});
+  svg.innerHTML=o;
+}
+function steps(){if(S.v==="home"||S.v==="welcome"||S.v==="out"){document.getElementById("steps").innerHTML="";document.getElementById("who").textContent=S.v==="out"&&S.name?S.name:"";return}
+  if(S.v.startsWith("team")){const r=+S.v.slice(4)||1;document.getElementById("steps").innerHTML=[1,2,3,4,5,6,7].map(k=>`<i class="${k<=r?"on":""}"></i>`).join("");document.getElementById("who").textContent=S.name||"";return}
+  const r=S.v.startsWith("r1")?1:S.v.startsWith("r2")?2:S.v.startsWith("r3")?3:S.v==="end"?4:0;
+  document.getElementById("steps").innerHTML=[1,2,3].map(k=>`<i class="${k<=r||r===4?"on":""}"></i>`).join("");
+  document.getElementById("who").textContent=S.name&&S.v!=="welcome"?S.name:""}
+const isG1=v=>!["home","out","welcome"].includes(v)&&!v.startsWith("team");
+function modeOf(v){return v.startsWith("team")?"#doi":v==="out"?"#ra":isG1(v)?"#cay":"#home"}
+function go(v){S.v=v;if(v.startsWith("team"))S.tv=v;else if(isG1(v))S.g1v=v;save();try{const h=modeOf(v);if(location.hash!==h&&location.hash!=="#vuon")history.replaceState(null,"",h)}catch(e){}render()}
+function tabs(g){const m=g?"#vuon":modeOf(S.v);[["tCay","#cay"],["tDoi","#doi"],["tVuon","#vuon"],["tRa","#ra"]].forEach(([id,h])=>document.getElementById(id).classList.toggle("on",m===h))}
+function render(){
+  tabs(location.hash==="#vuon");steps();drawTree();
+  const v=S.v;let o="";
+  if(v==="welcome"||v==="home"){
+    o=`<p class="eb">84X Connect · Workshop 1</p><h1>Founder Vision Fit</h1><p class="mute" style="margin-bottom:4px">What is your reason?</p><p class="mute">Thứ Sáu 04/12/2026 · 13:30 - 17:00 · Phòng J.03.05, Trường Đại học Văn Lang</p>
+    <label for="nm">Tên của bạn</label><input id="nm" maxlength="30" autocomplete="off" placeholder="Ví dụ: Ngọc Anh" value="${esc(S.name)}">
+    <div class="opts">
+    <button class="game" data-nav="#cay"><span class="n">1</span><span>Cây của mình<small>Phần 1 · Gieo hạt, ra trái, bén rễ cùng vấn đề bạn quan tâm</small></span></button>
+    <button class="game home2" data-nav="#doi"><span class="n">2</span><span>Lập đội<small>Phần 2 · Tìm người cùng quan tâm và cùng viết bản cam kết đội</small></span></button>
+    <button class="game home2" data-nav="#vuon"><span class="n">3</span><span>Vườn chung<small>Xem cây và các đội của cả lớp</small></span></button>
+    <button class="game home2" data-nav="#ra"><span class="n">4</span><span>Check out<small>Cuối buổi · Ghi lại 3 điều bạn học được hôm nay</small></span></button></div>`;
+  }else if(v==="out"){const O=S.O;
+    if(O.sent)o=`<p class="eb">Check out</p><h2>Cảm ơn ${esc(S.name||"bạn")} đã tham gia Workshop 1</h2><div class="sum"><p><b>3 điều bạn học được hôm nay</b><span class="tm">1. ${esc(O.l1)}</span><span class="tm">2. ${esc(O.l2)}</span><span class="tm">3. ${esc(O.l3)}</span></p></div><p class="mute">Hẹn gặp bạn ở các workshop tiếp theo của 84X Connect.</p>`;
+    else o=`<p class="eb">Check out</p><h2>Trước khi ra về</h2><p class="mute">Kiểm tra lại thông tin và ghi lại 3 điều bạn học được trong buổi hôm nay.</p>
+    <label for="on">Họ và tên</label><input id="on" data-o="name" maxlength="40" value="${esc(S.name)}" placeholder="Họ và tên đầy đủ">
+    <label for="om">Mã số sinh viên</label><input id="om" data-o="mssv" maxlength="20" inputmode="numeric" value="${esc(O.mssv)}" placeholder="Ví dụ: 2274802010123">
+    ${[1,2,3].map(i=>`<label for="ol${i}">Điều thứ ${i} bạn học được</label><textarea id="ol${i}" data-o="l${i}" maxlength="200" style="min-height:64px" placeholder="${["Ví dụ: startup bắt đầu khi founder hiểu rõ vấn đề mình muốn giải quyết","Ví dụ: mỗi đội đều đi qua giai đoạn bất đồng","Ví dụ: cam kết và chia lợi ích cần thống nhất từ đầu"][i-1]}">${esc(O["l"+i])}</textarea>`).join("")}
+    ${O.err?`<div class="fb" style="background:#ffe4e6;margin-bottom:10px">${esc(O.err)}</div>`:""}<button id="osend" style="width:100%">Check out</button>`;
+  }else if(v==="intro"){
+    o=`<p class="eb">Trò chơi 1</p><h2>Nuôi cây founder</h2><p>Mỗi founder bắt đầu từ một hạt giống: vấn đề mình muốn giải quyết. Cây của bạn lớn lên qua ba lượt.</p>
+    <div class="bars" style="margin:4px 0 16px"><div class="mute"><b>Lượt 1 · Hạt nảy mầm.</b> Đoán founder tìm ra vấn đề theo hướng nào.</div><div class="mute"><b>Lượt 2 · Cây ra trái.</b> Chọn những vấn đề bạn quan tâm.</div><div class="mute"><b>Lượt 3 · Cây bén rễ.</b> Nhìn vào cam kết bên trong của bạn.</div></div>
+    <button id="go" style="width:100%">Bắt đầu gieo hạt</button>`;
+  }else if(v==="r1"){
+    const q=R1[S.i];
+    o=`<p class="eb">Lượt 1 · Hạt nảy mầm · ${S.i+1}/${R1.length}</p><div class="who">${q.who}</div>${q.fake?'<span class="tagx">Tình huống giả định</span>':""}<p>${q.t}</p>
+    <p class="mute" style="margin-bottom:4px">Founder tìm ra vấn đề theo hướng nào?</p><div class="opts">`+
+    Object.keys(DIR).map(k=>{let cl="";if(S.ans){cl=k===q.a?"right":k===S.ans?"wrong":""}
+      return `<button class="opt ${cl}" data-a="${k}" ${S.ans?"disabled":""}><span class="dot" style="background:${DIR[k].c};outline:1px solid rgba(10,28,110,.25)"></span><span><b>${DIR[k].name}</b> · <span style="font-weight:400">${DIR[k].d}</span></span></button>`}).join("")+`</div>`;
+    if(S.ans)o+=`<div class="fb"><b>${S.ans===q.a?"Chính xác, mầm cây cao thêm.":"Gần đúng rồi."}</b> ${q.e}</div><button id="next" style="width:100%;margin-top:12px">${S.i<R1.length-1?"Tình huống tiếp theo":"Sang lượt 2"}</button>`;
+  }else if(v==="r2"){
+    const q=R2[S.i];
+    o=`<p class="eb">Lượt 2 · Cây ra trái · ${S.i+1}/${R2.length}</p><p class="mute">${S.i===0?"Mầm đã lớn thành cây. ":""}Không có đúng sai. Mỗi vấn đề bạn quan tâm là một trái mới trên cây.</p>
+    <div class="prob">${q.t}</div><div class="row"><button class="ghost" id="skip">Bỏ qua</button><button id="like">Mình quan tâm</button></div>
+    <div class="legend">${Object.keys(DIR).map(k=>`<span><i style="background:${DIR[k].c}"></i>${DIR[k].name}</span>`).join("")}</div>`;
+  }else if(v==="r2end"){
+    const c={lai:0,quanh:0,toi:0};S.likes.forEach(i=>c[R2[i].d]++);
+    const mx=Math.max(...Object.values(c));const lead=Object.keys(c).filter(k=>c[k]===mx&&mx>0);
+    o=`<p class="eb">Cây của bạn có ${S.likes.length} trái</p><h2>${lead.length?"Bạn đang nghiêng về hướng "+lead.map(k=>DIR[k].name.toLowerCase()).join(" và "):"Cây của bạn đang chờ trái đầu tiên"}</h2>
+    <div class="bars">${Object.keys(DIR).map(k=>`<div class="bar"><span>${DIR[k].name}</span><div><i style="width:${S.likes.length?c[k]/S.likes.length*100:0}%;background:${DIR[k].c}"></i></div><span>${c[k]}</span></div>`).join("")}</div>
+    <p class="mute">Mỗi hướng đều có thể dẫn đến một startup. Điều quan trọng là bạn thật sự quan tâm.</p><button id="go" style="width:100%">Sang lượt 3 · Bén rễ</button>`;
+  }else if(v==="r3pick"){
+    const list=S.likes.length?S.likes:R2.map((_,i)=>i);
+    o=`<p class="eb">Lượt 3 · Cây bén rễ</p><h2>Bạn muốn đi sâu vào vấn đề nào?</h2><p class="mute">Chọn một vấn đề bạn đã quan tâm, hoặc viết vấn đề của riêng bạn.</p><div class="pick">${list.map(i=>`<button data-p="${i}">${R2[i].t}</button>`).join("")}</div>
+    <label for="own">Vấn đề của riêng bạn</label><input id="own" maxlength="140" autocomplete="off" placeholder="Ví dụ: Sinh viên năm nhất khó tìm bạn đồng hành" value="${esc(S.own)}">
+    <button id="owngo" style="width:100%">Chọn vấn đề này</button>`;
+  }else if(v==="r3"){
+    const q=R3[S.i];
+    o=`<p class="eb">Lượt 3 · Cây bén rễ · ${S.i+1}/${R3.length+1}</p><p class="mute">${esc(probText())}</p><h2>${q.q}</h2>`+(q.text?`<p class="mute">${q.hint}</p><textarea id="obs" maxlength="300" placeholder="Viết một hai quan sát cụ thể."></textarea><button id="obsgo" style="width:100%">Tiếp tục</button>`:`<div class="opts">${q.o.map((t,k)=>`<button class="opt" data-r="${k}"><span>${t}</span></button>`).join("")}</div>`);
+  }else if(v==="r3why"){
+    o=`<p class="eb">Lượt 3 · Cây bén rễ · ${R3.length+1}/${R3.length+1}</p><h2>Nếu giải pháp của bạn thành công, vấn đề này sẽ thay đổi ra sao?</h2><p class="mute">Hãy tưởng tượng vài năm sau. Mọi người sống, học hay làm việc khác đi thế nào?</p><p class="final" style="font-size:19px">Nếu giải pháp của mình thành công,…</p>
+    <textarea id="why" maxlength="220" placeholder="Ví dụ: sinh viên năm nhất nào cũng có một người bạn đồng hành trong tháng đầu tiên.">${esc(S.why)}</textarea><button id="go" style="width:100%">Xem cây của mình</button>`;
+  }else if(v.startsWith("team")){o=teamView(v);
+  }else if(v==="end"){
+    const c={lai:0,quanh:0,toi:0};S.likes.forEach(i=>c[R2[i].d]++);
+    o=`<p class="eb">Cây founder của ${esc(S.name||"bạn")}</p><p class="mute" style="margin-bottom:4px">Vấn đề: ${esc(probText())}</p><p class="final">Nếu giải pháp của mình thành công, ${esc(S.why.trim()||"…")}</p>
+    <p class="mute">${S.sprout}/${R1.length} mầm · ${S.likes.length} trái · rễ sâu ${rootDepth()} tầng · ${esc(R3[2].o[S.r3[2]]||"")}</p>${S.r3[1]?`<p class="mute">Quan sát: ${esc(S.r3[1])}</p>`:""}<p style="display:none"></p>
+    <p>Chia sẻ câu này với bạn ngồi cạnh. Ở Phần 2, bạn sẽ tìm những người cùng quan tâm đến vấn đề này.</p>
+    ${S.sent?`<div class="sent">Cây của bạn đã được gửi vào vườn chung.</div><button id="seeg" style="width:100%;margin-bottom:10px">Xem vườn chung</button>`:`<button id="send" style="width:100%;margin-bottom:10px">Gửi cây vào vườn chung</button>`}
+    <button class="ghost" id="again" style="width:100%">Chơi lại từ đầu</button>`;
+  }
+  card.innerHTML=o;card.classList.remove("grow");void card.offsetWidth;card.classList.add("grow");
+}
+card.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  const v=S.v;
+  if(b.dataset.nav){const nm=document.getElementById("nm");if(nm){S.name=nm.value.trim().slice(0,30);save()}location.hash=b.dataset.nav;return}
+  if(b.id==="osend"){sendOut(b);return}
+  if(teamClick(b))return;
+  if(b.id==="go"){
+    if(v==="intro"){S.i=0;S.ans=null;S.sprout=0;go("r1")}
+    else if(v==="r2end"){S.pick=null;go("r3pick")}
+    else if(v==="r3why"){S.why=document.getElementById("why").value.slice(0,220);go("end")}
+    return}
+  if(b.dataset.a&&v==="r1"){S.ans=b.dataset.a;if(S.ans===R1[S.i].a)S.sprout++;save();render();return}
+  if(b.id==="next"){S.ans=null;if(S.i<R1.length-1){S.i++;go("r1")}else{S.i=0;S.likes=[];go("r2")}return}
+  if(b.id==="like"||b.id==="skip"){if(b.id==="like")S.likes.push(S.i);if(S.i<R2.length-1){S.i++;go("r2")}else go("r2end");return}
+  if(b.dataset.p!==undefined){S.pick=+b.dataset.p;S.i=0;S.r3=[];go("r3");return}
+  if(b.id==="owngo"){const t=document.getElementById("own").value.trim();if(!t){document.getElementById("own").focus();return}S.own=t.slice(0,140);S.pick=-1;S.i=0;S.r3=[];go("r3");return}
+  if(b.id==="obsgo"){const t=document.getElementById("obs").value.trim();if(!t){document.getElementById("obs").focus();return}S.r3.push(t.slice(0,300));S.i++;go("r3");return}
+  if(b.dataset.r!==undefined){S.r3.push(+b.dataset.r);if(S.i<R3.length-1){S.i++;go("r3")}else go("r3why");return}
+  if(b.id==="send"){sendTree(b);return}
+  if(b.id==="seeg"){location.hash="vuon";return}
+  if(b.id==="again"){const n=S.name,T=S.T,O=S.O;S=fresh();S.name=n;S.T=T;S.O=O;go("intro")}
+});
+card.addEventListener("input",e=>{if(e.target.dataset.sc!==undefined){S.T.scText[+e.target.dataset.sc]=e.target.value;save();return}
+  if(e.target.id==="tmo"){const m=+e.target.value;S.T.months=m;save();document.getElementById("moL").textContent=m+" tháng";document.getElementById("moF").textContent=m+" tháng";document.getElementById("moM").textContent=MEAN(m);return}
+  const ok=e.target.dataset.o;if(ok){if(ok==="name")S.name=e.target.value.slice(0,40);else S.O[ok]=e.target.value;save();return}
+  const k=e.target.dataset.k;if(k){setK(k,e.target.value);save();if(k.startsWith("mem")||k==="name"){drawTree();const tn=card.querySelector(".tname");if(tn&&k==="name")tn.textContent=e.target.value||"Đội chưa có tên"}return}if(e.target.id==="why"){S.why=e.target.value;save();drawTree()}if(e.target.id==="nm"){S.name=e.target.value.slice(0,30);save()}});
+
+/* ===== TRÒ CHƠI 2: LẬP ĐỘI ===== */
+const COLORS=[["Đỏ","#EF4444"],["Cam","#F97316"],["Vàng","#FACC15"],["Xanh lá","#22C55E"],["Xanh dương","#3B82F6"],["Tím","#A855F7"]];
+const NA=["Hạt Mầm","Tổ Ong","Cánh Diều","Hải Đăng","Chiếc Cầu","Con Thuyền","Đom Đóm","Mặt Trời Nhỏ","Cây Bàng","Ổ Bánh Mì"],NB=["Bay Xa","Lớn Nhanh","Không Ngủ","Tò Mò","Gõ Cửa","Thắp Sáng","Lên Đường","Kết Nối","Vượt Sóng","Nảy Mầm"];
+const ROLES=[["Sản phẩm","Thiết kế và làm ra giải pháp, bản thử đầu tiên."],["Nghiên cứu người dùng","Gặp người dùng, phỏng vấn, tìm hiểu nhu cầu thật."],["Công nghệ","Xây phần kỹ thuật: app, web, dữ liệu."],["Truyền thông","Kể câu chuyện của đội, mạng xã hội, hình ảnh."],["Kinh doanh và đối tác","Tìm khách hàng, đối tác, nhà tài trợ, cố vấn."],["Tài chính và vận hành","Ngân sách, lịch họp, tài liệu, quy trình bàn giao."]];
+const SC=[
+ {st:"Forming",q:"Trong buổi họp tiếp theo, đội sẽ làm gì để mỗi người biết rõ mình phụ trách việc gì và hạn chót là khi nào?",t:"Buổi họp đầu tiên, ai cũng vui vẻ và đồng ý với nhau. Nhưng hết buổi, chưa ai nhận một việc cụ thể nào.",g:"Đây là giai đoạn Forming. Mọi người còn lịch sự và dè dặt. Đội cần làm rõ mục tiêu chung, bộ phận và người phụ trách ngay từ đầu."},
+ {st:"Storming",q:"Khi hai bạn không thống nhất, đội sẽ ra quyết định bằng cách nào? Ai là người chốt, và chốt dựa trên điều gì?",t:"Hai thành viên bất đồng. Một bạn muốn làm sản phẩm ngay, một bạn muốn đi gặp người dùng trước. Buổi họp căng thẳng.",g:"Đây là giai đoạn Storming. Bất đồng giúp đội nhìn rộng hơn khi được giải quyết bằng giao tiếp và dữ liệu, ví dụ thử một việc nhỏ trong 1 tuần rồi cùng quyết định."},
+ {st:"Storming",q:"Bạn làm nhiều việc nên nói điều gì, với ai, vào lúc nào? Sau đó cả đội sẽ chia lại việc ra sao?",t:"Một thành viên làm nhiều việc hơn hẳn các bạn khác. Bạn ấy bắt đầu thấy không công bằng nhưng ngại nói ra.",g:"Cảm giác không công bằng lớn dần nếu không được nói ra. Buổi nhìn lại định kỳ giúp đội giao tiếp sớm và điều chỉnh lại kỳ vọng, phần việc của từng người."},
+ {st:"Performing",q:"Đội sẽ dùng 20 triệu vào việc gì? Có chia cho từng người không, và chia theo thỏa thuận nào ở bước 5?",t:"Đội làm việc trơn tru và thắng một cuộc thi khởi nghiệp, nhận 20 triệu đồng tiền thưởng.",g:"Đây là giai đoạn Performing. Tiền thưởng dễ trở thành điểm căng thẳng nếu đội chưa thống nhất cách chia lợi ích từ trước. Thỏa thuận ở bước 5 là chỗ dựa cho đội lúc này."},
+ {st:"Adjourning",q:"Trước khi rời đi, bạn ấy cần bàn giao những gì, cho ai? Phần lợi ích của bạn ấy sẽ được xử lý thế nào?",t:"Sau một năm, một thành viên được nhận thực tập toàn thời gian và muốn dừng tham gia đội.",g:"Đây là giai đoạn Adjourning với một thành viên. Đội vững khi có tài liệu và quy trình bàn giao. Một kết thúc đẹp giữ được cả công việc lẫn mối quan hệ."}
+];
+const MEAN=m=>m<=3?"Đủ để thử xem vấn đề có đáng theo đuổi tiếp.":m<=6?"Đủ để có bản thử đầu tiên và vài người dùng thật.":m<=12?"Đủ để kiểm chứng giải pháp và tìm cách hoạt động bền vững.":"Đội muốn biến ý tưởng thành công ty thật sự.";
+const PIE=["#0a1c6e","#FFC928","#2EC4B6","#FF7EB6","#f97316","#a855f7"];
+let TIMER=null,TEND=0;
+function pie(ms){const tot=ms.reduce((a,m)=>a+m.pts,0);let a0=-Math.PI/2,o=`<svg viewBox="0 0 120 120" width="120" height="120" aria-label="Biểu đồ chia lợi ích"><circle cx="60" cy="60" r="52" fill="#eef1f8"/>`;
+  ms.forEach((m,i)=>{if(!m.pts)return;const a1=a0+m.pts/100*Math.PI*2,big=a1-a0>Math.PI?1:0;
+    o+=m.pts>=100?`<circle cx="60" cy="60" r="52" fill="${PIE[i%6]}"/>`:`<path d="M60 60 L${60+52*Math.cos(a0)} ${60+52*Math.sin(a0)} A52 52 0 ${big} 1 ${60+52*Math.cos(a1)} ${60+52*Math.sin(a1)}Z" fill="${PIE[i%6]}"/>`;a0=a1});
+  return o+`<circle cx="60" cy="60" r="26" fill="#fff"/><text x="60" y="66" text-anchor="middle" font-size="16" font-weight="800" fill="${tot===100?"#0a1c6e":"#c2410c"}">${tot}</text></svg>`}
+function tick(){const el=document.getElementById("clock");if(!el){clearInterval(TIMER);TIMER=null;return}const r=Math.max(0,Math.round((TEND-Date.now())/1000));el.textContent=r?`${Math.floor(r/60)}:${String(r%60).padStart(2,"0")}`:"Hết giờ";if(!r){clearInterval(TIMER);TIMER=null}}
+let TG=null,TGS="";
+function setK(k,val){const p=k.split(".");let o=S.T;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=val}
+function memF(){return S.T.mem.filter(m=>m.n.trim())}
+function dot(m){return `<i style="background:${m.c>=0?COLORS[m.c][1]:"#cbd5e1"}"></i>`}
+function drawTeam(){
+  let o=`<defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#e3f5ff"/></linearGradient><linearGradient id="gr3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ccf6f"/><stop offset="1" stop-color="#5fb34f"/></linearGradient></defs>`;
+  o+=`<rect width="360" height="320" fill="url(#sky3)"/><circle cx="40" cy="40" r="16" fill="#ffe27a"/><path d="M0 170 Q90 146 180 164 T360 160 V320 H0Z" fill="#b5e39a"/><rect y="186" width="360" height="134" fill="url(#gr3)"/>`;
+  [[0,0,58],[-44,12,42],[44,10,42],[-22,-30,40],[24,-28,40]].forEach(([dx,dy,r],j)=>o+=`<circle cx="${292+dx*.8}" cy="${82+dy*.8}" r="${r*.8}" fill="${j%2?"#5bbf52":"#4caf4a"}"/>`);
+  o+=`<path d="M284 190 C286 150 288 130 290 112 L296 112 C298 130 300 150 302 190Z" fill="#7a4a2a"/>`;
+  const nm=S.T.name||"Đội của bạn";
+  o+=`<path d="M112 128 l-10 58 M248 128 l10 58" stroke="#7a4a2a" stroke-width="4" stroke-linecap="round"/><rect x="96" y="22" width="168" height="108" rx="6" fill="#fff" stroke="#0a1c6e" stroke-width="3"/><text x="180" y="50" text-anchor="middle" font-size="15" font-weight="800" fill="#0a1c6e">${esc(nm.slice(0,22))}</text>`;
+  o+=`<path d="M114 66 h66 M114 80 h92 M114 94 h52 M114 108 h74" stroke="#9db4e0" stroke-width="4" stroke-linecap="round"/><rect x="214" y="64" width="36" height="40" rx="3" fill="#FFDE59" transform="rotate(4 232 84)"/><rect x="220" y="72" width="24" height="3" fill="#0a1c6e" opacity=".5"/><rect x="220" y="80" width="16" height="3" fill="#0a1c6e" opacity=".5"/>`;
+  const ms=S.T.mem.filter(m=>m.n.trim()||m.c>=0),n=ms.length;
+  ms.forEach((m,i)=>{const x=n>1?60+i*(240/(n-1)):180,y=176,c=m.c>=0?COLORS[m.c][1]:"#cbd5e1";
+    o+=`<path d="M${x-26} ${y+64} C${x-26} ${y+34} ${x-16} ${y+26} ${x} ${y+26} C${x+16} ${y+26} ${x+26} ${y+34} ${x+26} ${y+64}Z" fill="${c}"/><path d="M${x-7} ${y+26} L${x} ${y+36} L${x+7} ${y+26}Z" fill="#fff"/><rect x="${x-5}" y="${y+16}" width="10" height="12" fill="#e9b893"/><circle cx="${x}" cy="${y+6}" r="14" fill="#f1c7a4"/><path d="M${x-14} ${y+6} C${x-15} ${y-12} ${x+15} ${y-12} ${x+14} ${y+4} C${x+6} ${y-4} ${x-4} ${y-4} ${x-14} ${y+6}Z" fill="#2b2140"/>`});
+  o+=`<rect x="14" y="236" width="332" height="20" rx="6" fill="#0a1c6e"/><rect x="24" y="256" width="10" height="56" fill="#0a1c6e"/><rect x="326" y="256" width="10" height="56" fill="#0a1c6e"/>`;
+  o+=`<path d="M84 236 l5 -14 h28 l5 14Z" fill="#cbd5e1"/><rect x="89" y="223" width="28" height="11" fill="#9db4e0"/><rect x="232" y="226" width="18" height="10" rx="2" fill="#fff" stroke="#0a1c6e" stroke-width="1.5"/>`;
+  ms.forEach((m,i)=>{const x=n>1?60+i*(240/(n-1)):180,t=(m.n||"?").slice(0,10),w=Math.max(44,t.length*7+16);
+    o+=`<rect x="${x-w/2}" y="262" width="${w}" height="20" rx="4" fill="#fff" stroke="#0a1c6e" stroke-width="1.5"/><text x="${x}" y="276" text-anchor="middle" font-size="12" font-weight="600" fill="#0a1c6e">${esc(t)}</text>`});
+  svg.innerHTML=o}
+function loadGroups(){
+  if(!CFG.csv){TGS="Chưa nối dữ liệu vườn chung.";return}
+  TGS="Đang tải danh sách…";
+  fetch(CFG.csv+(CFG.csv.includes("?")?"&":"?")+"t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+    const m=new Map();csvRows(t).slice(1).forEach(r=>{const nm=String(r[1]||"").trim(),p=String(r[5]||"").trim();if(!nm||!p)return;if(!m.has(p))m.set(p,new Set());m.get(p).add(nm)});
+    TG=[...m.entries()].map(([p,ns])=>({p,ns:[...ns]})).sort((a,b)=>b.ns.length-a.ns.length);TGS="";if(S.v.startsWith("team"))render()})
+   .catch(()=>{TGS="Chưa tải được danh sách. Các bạn đọc to vấn đề của mình để tìm nhau nhé.";if(S.v==="team1")render()})}
+function teamProbs(){const names=new Set(memF().map(m=>m.n.trim().toLowerCase())),ps=[];
+  (TG||[]).forEach(g=>{if(g.ns.some(n=>names.has(n.toLowerCase())))ps.push(g.p)});const mine=probText();if(mine&&!ps.includes(mine))ps.unshift(mine);return ps.slice(0,6)}
+function nav(back,next,label){return `<div class="row" style="margin-top:12px">${back?`<button class="ghost" data-tgo="${back}">Quay lại</button>`:""}<button ${next.startsWith("#")?`id="${next.slice(1)}"`:`data-tgo="${next}"`}>${label||"Tiếp tục"}</button></div>`}
+function errBox(){return S.T.err?`<div class="fb" style="background:#ffe4e6;margin-top:10px">${esc(S.T.err)}</div>`:""}
+function teamView(v){const T=S.T;let o="";
+  if(v==="team1"){
+    if(!TG&&!TGS)loadGroups();
+    const mine=probText(),gs=TG?[...TG].sort((a,b)=>(b.p===mine)-(a.p===mine)):[];
+    const shared=gs.filter(g=>g.ns.length>1),solo=gs.filter(g=>g.ns.length===1);
+    o=`<p class="eb">Lập đội · Bước 1/7</p><h2>Tìm người cùng quan tâm</h2><p class="mute">Mỗi nhóm là những bạn đã chọn cùng một vấn đề. Đứng dậy tìm nhau theo tên. Một đội cần ít nhất 3 người và ít nhất 3 màu áo khác nhau.</p>`+
+    (TGS?`<div class="fb">${esc(TGS)}</div>`:"")+
+    `<div class="pick" style="max-height:320px">${shared.map(g=>`<div class="grp${g.p===mine?" me":""}"><b>${esc(g.p)}</b><span>${g.ns.map(esc).join(" · ")}</span></div>`).join("")}`+
+    (solo.length?`<div class="grp"><b>Vấn đề riêng, ghép với người gần mình nhất</b><span>${solo.map(g=>esc(g.ns[0])+": "+esc(g.p)).join("<br>")}</span></div>`:"")+`</div>`+
+    `<button id="t1r" class="ghost" style="width:100%;margin-bottom:10px">Tải lại danh sách</button><button data-tgo="team2" style="width:100%">Đội mình đã tìm được nhau</button>`;
+  }else if(v==="team2"){
+    o=`<p class="eb">Lập đội · Bước 2/7</p><h2>Điểm danh đội</h2><p class="mute">Một bạn cầm máy, điền tên và chọn màu áo của từng người.</p>`+
+    T.mem.map((m,i)=>`<div class="mem"><input id="mn${i}" data-k="mem.${i}.n" maxlength="30" value="${esc(m.n)}" placeholder="Tên thành viên ${i+1}" aria-label="Tên thành viên ${i+1}"><div class="cols">${COLORS.map((c,k)=>`<button class="cdot${m.c===k?" on":""}" data-col="${i}:${k}" style="background:${c[1]}" aria-label="${c[0]}" title="${c[0]}"></button>`).join("")}</div></div>`).join("")+
+    `<div class="row">${T.mem.length<6?`<button class="ghost" id="addm">Thêm thành viên</button>`:""}${T.mem.length>3?`<button class="ghost" id="delm">Bớt một dòng</button>`:""}</div>`+errBox()+nav("team1","#t2go");
+  }else if(v==="team3"){
+    const ps=teamProbs();
+    o=`<p class="eb">Lập đội · Bước 3/7</p><h2>Đặt tên đội</h2><div class="tname">${esc(T.name||"Đội chưa có tên")}</div>
+    <div class="row" style="margin-bottom:10px"><button class="ghost" id="spin">Quay tên ngẫu nhiên</button></div>
+    <label for="tn">Hoặc tự đặt tên</label><input id="tn" data-k="name" maxlength="28" value="${esc(T.name)}" placeholder="Tên đội của bạn">
+    <h2 style="margin-top:6px">Vấn đề chung của đội</h2><p class="mute">Chọn vấn đề cả đội cùng quan tâm.</p>
+    <div class="opts" style="margin-bottom:10px">${ps.map((p,i)=>`<button class="opt${T.prob===p?" right":""}" data-prob="${i}"><span>${esc(p)}</span></button>`).join("")}</div><label for="tpr">${ps.length?"Hoặc ghi lại vấn đề theo cách cả đội thống nhất":"Ghi vấn đề cả đội cùng quan tâm"}</label><input id="tpr" data-k="prob" maxlength="140" value="${esc(T.prob)}" placeholder="Ví dụ: sinh viên năm nhất khó tìm bạn đồng hành">`+errBox()+nav("team2","#t3go");
+  }else if(v==="team4"){
+    const ms=memF(),dp=T.depts.map(k=>ROLES[k][0]),taken=new Set(ms.flatMap(m=>m.roles)),miss=dp.filter(r=>!taken.has(r));
+    o=`<p class="eb">Lập đội · Bước 4/7</p><h2>Đội cần những bộ phận nào?</h2><p class="mute">Bắt đầu từ nhu cầu của đội. Chọn những bộ phận đội cần trong 6 tháng tới, rồi phân người phụ trách.</p>
+    <div class="dgrid">${ROLES.map((r,k)=>`<button class="dcard${T.depts.includes(k)?" on":""}" data-dept="${k}"><b>${r[0]}</b><small>${r[1]}</small></button>`).join("")}</div>`+
+    (dp.length?`<h2 style="margin-top:14px">Ai phụ trách bộ phận nào?</h2><p class="mute">Mỗi người nhận 1 hoặc 2 bộ phận.</p>`+
+    ms.map(m=>{const i=T.mem.indexOf(m);return `<div class="mrole"><div class="mh">${dot(m)}<b>${esc(m.n)}</b></div><div class="chips">${T.depts.map(k=>`<button class="chip${m.roles.includes(ROLES[k][0])?" on":""}" data-role="${i}:${k}">${ROLES[k][0]}</button>`).join("")}</div><input data-k="mem.${i}.str" maxlength="80" value="${esc(m.str)}" placeholder="Điểm mạnh mang vào đội, ví dụ: vẽ đẹp, quen nhiều người" aria-label="Điểm mạnh của ${esc(m.n)}"></div>`}).join("")+
+    (miss.length&&taken.size?`<div class="fb">Bộ phận chưa có người: <b>${miss.join(", ")}</b>. Đội sẽ tìm thêm người hay có bạn kiêm nhiệm?</div>`:""):"")+errBox()+nav("team3","#t4go");
+  }else if(v==="team5"){const ms=memF(),tot=ms.reduce((x,m)=>x+m.pts,0);
+    o=`<p class="eb">Lập đội · Bước 5/7</p><h2>Thỏa thuận của đội</h2><p class="mute">Cả đội cùng bàn rồi điền. Không có đáp án đúng, chỉ cần cả đội đồng ý.</p>
+    <div class="blk"><label for="tmo">Đội cam kết cùng làm trong bao lâu?</label><div class="big" id="moL">${T.months} tháng</div><input type="range" id="tmo" min="1" max="24" value="${T.months}" aria-label="Số tháng cam kết"><p class="mute" id="moM" style="margin:6px 0 0">${MEAN(T.months)}</p></div>
+    <div class="blk"><label>Chia 100 phần lợi ích cho các thành viên</label><div class="share">${pie(ms)}<div class="srows">${ms.map((m,i)=>{const k=T.mem.indexOf(m);return `<div class="srow"><i style="background:${PIE[i%6]}"></i><span>${esc(m.n)}</span><button class="ghost pm" data-pts="${k}:-5" aria-label="Bớt">−</button><b>${m.pts}</b><button class="ghost pm" data-pts="${k}:5" aria-label="Thêm">+</button></div>`}).join("")}</div></div>
+    <p class="mute" style="margin:8px 0">${tot===100?"Đã chia đủ 100 phần.":tot<100?`Còn ${100-tot} phần chưa chia.`:`Đang vượt ${tot-100} phần.`}</p><button class="ghost" id="even" style="margin-bottom:10px">Chia đều</button>
+    <input data-k="shareWhy" maxlength="160" value="${esc(T.shareWhy)}" placeholder="Vì sao đội chia như vậy?" aria-label="Lý do chia"></div>
+    <div class="blk"><label>Nếu chưa thành công thì sao?</label><p class="fill">Sau <b id="moF">${T.months} tháng</b>, nếu</p><input data-k="failIf" maxlength="120" value="${esc(T.failIf)}" placeholder="ví dụ: chưa có 50 người dùng thử" aria-label="Điều kiện"><p class="fill">thì đội mình sẽ</p><input data-k="failDo" maxlength="160" value="${esc(T.failDo)}" placeholder="ví dụ: ngồi lại xem dữ liệu và quyết định đi tiếp hay dừng" aria-label="Đội sẽ làm gì"></div>`+errBox()+nav("team4","#t5go");
+  }else if(v==="team6"){const done=T.scText.filter(x=>x&&x.trim()).length,op=T.open;
+    if(op<0){o=`<p class="eb">Lập đội · Bước 6/7</p><h2>Bốc thẻ tình huống</h2><p class="mute">Mỗi thẻ là một tình huống ở một giai đoạn phát triển của đội. Lật thẻ, bàn trong 2 phút rồi viết cách đội xử lý. Giải ít nhất 2 thẻ.</p>
+      <div class="deck">${SC.map((q,i)=>`<button class="tcard${T.scText[i]?" done":""}" data-open="${i}"><span>${q.st}<small>${T.scText[i]?"Đã giải":"Thẻ "+(i+1)}</small></span></button>`).join("")}</div>
+      <p class="mute">Đã giải ${done}/${SC.length} thẻ.</p>`+errBox()+nav("team5","#t6go","Xem bản cam kết đội");}
+    else{const q=SC[op],saved=!!(T.scText[op]&&T.scText[op].trim()&&T.svd);
+      o=`<p class="eb">Lập đội · Thẻ ${op+1} · ${q.st}</p><div class="story">${q.t}</div><div class="qbox"><b>Câu hỏi cho đội</b>${q.q}</div>
+      <div class="row" style="align-items:center;margin-bottom:10px"><button class="ghost" id="t2m">Bắt đầu bàn 2 phút</button><span class="clock" id="clock">${TIMER?"":"2:00"}</span></div>
+      <label for="sct">Câu trả lời của đội</label><textarea id="sct" data-sc="${op}" maxlength="300" placeholder="Trả lời cụ thể: ai làm gì, khi nào, theo cách nào.">${esc(T.scText[op]||"")}</textarea>`+
+      (saved?`<div class="fb"><b>Góc nhìn tham khảo.</b> ${q.g}</div>`:"")+
+      `<div class="row" style="margin-top:12px"><button class="ghost" id="scb">Về bộ thẻ</button>${saved?"":`<button id="scs">Lưu cách xử lý</button>`}</div>`;}
+  }else if(v==="team7"){
+    const ms=memF();
+    o=`<p class="eb">Lập đội · Bước 7/7</p><h2>Bản cam kết của ${esc(T.name||"đội")}</h2>
+    <div class="sum"><p><b>Vấn đề chung</b>${esc(T.prob||"…")}</p>
+    <p><b>Bộ phận và người phụ trách</b>${T.depts.map(k=>{const r=ROLES[k][0],who=ms.filter(m=>m.roles.includes(r)).map(m=>m.n);return `<span class="tm">${esc(r)}: ${who.length?esc(who.join(", ")):"chưa có người"}</span>`}).join("")}</p><p><b>Thành viên</b>${ms.map(m=>`<span class="tm">${dot(m)}${esc(m.n)}${m.str?" ("+esc(m.str)+")":""}</span>`).join("")}</p>
+    <p><b>Thời gian cam kết</b>${T.months} tháng</p><p><b>Chia lợi ích</b>${memF().map(m=>`<span class="tm">${esc(m.n)}: ${m.pts} phần</span>`).join("")}${T.shareWhy?`<span class="tm">Lý do: ${esc(T.shareWhy)}</span>`:""}</p><p><b>Nếu chưa thành công</b>${esc(failTxt())}</p>
+    <p><b>Cách đội xử lý tình huống</b>${SC.map((q,i)=>T.scText[i]&&T.scText[i].trim()?`<span class="tm">Thẻ ${i+1}: ${esc(T.scText[i])}</span>`:"").join("")}</p></div>`+
+    (T.sent?`<div class="sent">Bản cam kết của đội đã được gửi.</div>`:`<button id="tsend" style="width:100%;margin-bottom:10px">Gửi bản cam kết đội</button>`)+
+    `<div class="row"><button class="ghost" data-tgo="team5">Chỉnh sửa</button><button class="ghost" id="tnew">Lập đội mới</button></div>`;
+  }
+  return o}
+function teamClick(b){const T=S.T;
+  if(b.dataset.tgo){T.err="";go(b.dataset.tgo);return true}
+  if(b.id==="t1r"){TG=null;TGS="";loadGroups();render();return true}
+  if(b.dataset.col){const [i,k]=b.dataset.col.split(":").map(Number);T.mem[i].c=T.mem[i].c===k?-1:k;save();render();return true}
+  if(b.id==="addm"){T.mem.push({n:"",c:-1,roles:[],str:"",pts:0});save();render();return true}
+  if(b.id==="delm"){T.mem.pop();save();render();return true}
+  if(b.id==="t2go"){const ms=memF(),cs=new Set(ms.filter(m=>m.c>=0).map(m=>m.c));
+    T.err=ms.length<3?"Đội cần ít nhất 3 thành viên.":ms.some(m=>m.c<0)?"Chọn màu áo cho từng thành viên.":cs.size<3?`Đội đang có ${cs.size} màu. Đội cần ít nhất 3 màu khác nhau, hãy tìm thêm bạn mang màu khác.`:"";
+    save();if(T.err)render();else{if(!TG&&!TGS)loadGroups();go("team3")}return true}
+  if(b.id==="spin"){T.name=NA[Math.floor(Math.random()*NA.length)]+" "+NB[Math.floor(Math.random()*NB.length)];save();render();return true}
+  if(b.dataset.prob!==undefined){T.prob=teamProbs()[+b.dataset.prob]||"";save();render();return true}
+  if(b.id==="t3go"){T.err=!T.name.trim()?"Đội cần một cái tên. Thử bấm Quay tên ngẫu nhiên.":!T.prob?"Chọn một vấn đề chung cho đội.":"";save();if(T.err)render();else go("team4");return true}
+  if(b.dataset.role){const [i,k]=b.dataset.role.split(":").map(Number),m=T.mem[i],r=ROLES[k][0];
+    if(m.roles.includes(r))m.roles=m.roles.filter(x=>x!==r);else if(m.roles.length<2)m.roles.push(r);else{T.err=m.n+" đã phụ trách 2 bộ phận. Bỏ bớt một bộ phận trước nhé.";save();render();return true}
+    T.err="";save();render();return true}
+  if(b.dataset.dept!==undefined){const k=+b.dataset.dept,r=ROLES[k][0];if(T.depts.includes(k)){T.depts=T.depts.filter(x=>x!==k);T.mem.forEach(m=>m.roles=m.roles.filter(x=>x!==r))}else T.depts.push(k);T.depts.sort();T.err="";save();render();return true}
+  if(b.id==="t4go"){const no=memF().filter(m=>!m.roles.length);T.err=T.depts.length<2?"Chọn ít nhất 2 bộ phận đội cần.":no.length?"Còn "+no.map(m=>m.n).join(", ")+" chưa phụ trách bộ phận nào.":"";save();if(T.err)render();else go("team5");return true}
+  if(b.dataset.pts){const [k,d]=b.dataset.pts.split(":").map(Number),m=T.mem[k];m.pts=Math.max(0,Math.min(100,m.pts+d));T.err="";save();render();return true}
+  if(b.id==="even"){const ms=memF(),n=ms.length,base=Math.floor(100/n);ms.forEach((m,i)=>m.pts=base+(i<100-base*n?1:0));save();render();return true}
+  if(b.id==="t5go"){const tot=memF().reduce((x,m)=>x+m.pts,0);T.err=tot!==100?"Lợi ích cần được chia đủ 100 phần.":!T.failIf.trim()||!T.failDo.trim()?"Đội điền nốt câu Nếu chưa thành công nhé.":"";save();if(T.err)render();else{T.open=-1;go("team6")}return true}
+  if(b.dataset.open!==undefined){T.open=+b.dataset.open;T.svd=!!(T.scText[T.open]);clearInterval(TIMER);TIMER=null;save();render();return true}
+  if(b.id==="t2m"){TEND=Date.now()+120000;clearInterval(TIMER);TIMER=setInterval(tick,500);tick();return true}
+  if(b.id==="scs"){const t=(T.scText[T.open]||"").trim();if(!t){document.getElementById("sct").focus();return true}T.svd=true;save();render();return true}
+  if(b.id==="scb"){T.open=-1;clearInterval(TIMER);TIMER=null;save();render();return true}
+  if(b.id==="t6go"){const done=T.scText.filter(x=>x&&x.trim()).length;T.err=done<2?"Đội giải ít nhất 2 thẻ tình huống nhé.":"";save();if(T.err)render();else go("team7");return true}
+  if(b.id==="tsend"){sendTeam(b);return true}
+  if(b.id==="tnew"){S.T=freshT();save();go("team1");return true}
+  return false}
+function failTxt(){const T=S.T;return T.failIf||T.failDo?`Sau ${T.months} tháng, nếu ${T.failIf.trim()||"…"} thì đội sẽ ${T.failDo.trim()||"…"}`:""}
+function sendTeam(btn){const T=S.T,f=CFG.form2;
+  if(!f.id||f.entries.some(e=>!e)){btn.textContent="Phiếu đội chưa mở, hỏi trainer nhé";return}
+  const ms=memF(),vals=[T.name,T.prob,ms.map(m=>`${m.n} (${m.c>=0?COLORS[m.c][0]:"?"})`).join("; "),T.depts.map(k=>{const r=ROLES[k][0];return r+": "+(ms.filter(m=>m.roles.includes(r)).map(m=>m.n).join(", ")||"chưa có người")}).join("; "),T.months+" tháng",ms.map(m=>`${m.n} ${m.pts}`).join("; ")+(T.shareWhy?". Lý do: "+T.shareWhy:""),failTxt(),SC.map((q,i)=>T.scText[i]&&T.scText[i].trim()?`Thẻ ${i+1}: ${T.scText[i].trim()}`:"").filter(Boolean).join(" | ")];
+  const body=new URLSearchParams();f.entries.forEach((e,i)=>body.append("entry."+String(e).replace(/^entry\./,""),vals[i]||""));
+  btn.disabled=true;btn.textContent="Đang gửi…";
+  fetch(`https://docs.google.com/forms/d/e/${f.id}/formResponse`,{method:"POST",mode:"no-cors",body}).then(()=>{T.sent=true;save();render()}).catch(()=>{btn.disabled=false;btn.textContent="Chưa gửi được, bấm để thử lại"})}
+
+/* ===== CẤU HÌNH: Form gửi cây và Sheet xuất bản CSV ===== */
+const CFG={
+  formId:"1FAIpQLSftHZ3aXbv7HSMm7DnrMcC2sw0o_N5M8eBglXDfxWPHpcTc3g",
+  entries:["557465747","585359938","1478473324","7784059","1217732100","1645044414","1880903730","274174769","162784162"], /* entry.ID của 9 câu A..I, theo thứ tự */
+  form3:{id:"",entries:["","","","",""]}, /* Form check out: Họ tên, MSSV, Điều 1, Điều 2, Điều 3 */
+  form2:{id:"",entries:["","","","","","","",""]}, /* Form phiếu đội: 8 câu */
+  csv2:"", /* link CSV của Sheet phiếu đội */
+  csv:"https://docs.google.com/spreadsheets/d/e/2PACX-1vSOIwCLiCKH9ntwLmG8LktLLuWvxsdM5LdvCK5RUgEt6sbLAm-DXi8-l5HmwXhU-c0n8Q2QlTMCW3Y_/pub?gid=1506925507&single=true&output=csv" /* link CSV từ Tệp > Chia sẻ > Xuất bản lên web */
+};
+function sendOut(btn){const O=S.O,f=CFG.form3;
+  O.err=!S.name.trim()?"Bạn nhập họ và tên nhé.":!O.mssv.trim()?"Bạn nhập mã số sinh viên nhé.":(!O.l1.trim()||!O.l2.trim()||!O.l3.trim())?"Bạn ghi đủ 3 điều đã học được nhé.":"";
+  if(O.err){save();render();return}
+  if(!f.id||f.entries.some(e=>!e)){btn.textContent="Check out chưa mở, hỏi trainer nhé";return}
+  const vals=[S.name.trim(),O.mssv.trim(),O.l1.trim(),O.l2.trim(),O.l3.trim()],body=new URLSearchParams();f.entries.forEach((e,i)=>body.append("entry."+String(e).replace(/^entry\./,""),vals[i]));
+  btn.disabled=true;btn.textContent="Đang gửi…";
+  fetch(`https://docs.google.com/forms/d/e/${f.id}/formResponse`,{method:"POST",mode:"no-cors",body}).then(()=>{O.sent=true;O.err="";save();render()}).catch(()=>{btn.disabled=false;btn.textContent="Chưa gửi được, bấm để thử lại"})}
+function sendTree(btn){
+  if(CFG.entries.some(e=>!e)){btn.textContent="Vườn chung chưa mở, hỏi trainer nhé";return}
+  const c={lai:0,quanh:0,toi:0};S.likes.forEach(i=>c[R2[i].d]++);
+  const vals=[S.name||"Một founder",`${S.sprout}/${R1.length}`,`Nhìn lại ${c.lai} · Nhìn quanh ${c.quanh} · Nhìn tới ${c.toi}`,S.likes.map(i=>R2[i].t).join(" | "),probText(),R3[0].o[S.r3[0]]||"",S.r3[1]||"",R3[2].o[S.r3[2]]||"",S.why.trim()];
+  const body=new URLSearchParams();CFG.entries.forEach((e,i)=>body.append("entry."+String(e).replace(/^entry\./,""),vals[i]));
+  btn.disabled=true;btn.textContent="Đang gửi…";
+  fetch(`https://docs.google.com/forms/d/e/${CFG.formId}/formResponse`,{method:"POST",mode:"no-cors",body})
+    .then(()=>{S.sent=true;save();render()})
+    .catch(()=>{btn.disabled=false;btn.textContent="Chưa gửi được, bấm để thử lại"});
+}
+const GD=[{k:"lại",name:"Nhìn lại",c:"#FFC928"},{k:"quanh",name:"Nhìn quanh",c:"#2EC4B6"},{k:"tới",name:"Nhìn tới",c:"#FF7EB6"}];
+const gfig=document.getElementById("gfig"),gsvg=document.getElementById("gsvg"),gmsg=document.getElementById("gmsg"),gq=document.getElementById("gq");
+let trees=[],teams=[],gsel=-1,timer=null;
+function csvRows(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+  else if(ch==='"')q=true;else if(ch===","){row.push(f);f=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=ch}
+  if(f||row.length){row.push(f);rows.push(row)}return rows}
+function gparse(rows){return rows.filter(r=>r&&r.slice(1).some(x=>String(x||"").trim())).map(r=>{
+  const L=String(r[3]||""),cnt=GD.map(d=>{const m=L.match(new RegExp(d.k+"\\D*(\\d+)","i"));return m?+m[1]:0});
+  return {name:String(r[1]||"").trim()||"Một founder",cnt,prob:String(r[5]||""),who:String(r[6]||""),obs:String(r[7]||""),time:String(r[8]||""),why:String(r[9]||""),roots:[5,6,7,8,9].filter(i=>String(r[i]||"").trim()).length}})}
+function gstats(){const tot=GD.map((_,i)=>trees.reduce((a,t)=>a+t.cnt[i],0));
+  document.getElementById("gstats").innerHTML=`<span><b>${trees.length}</b>cây</span>`+(teams.length?`<span><b>${teams.length}</b>đội</span>`:"")+GD.map((d,i)=>`<span><i style="background:${d.c}"></i><b>${tot[i]}</b>${d.name}</span>`).join("")}
+function gtree(k,t,x,y,sc,rnd){
+  const fruit=(x,y,c,r)=>`<g><path d="M${(x).toFixed(1)} ${(y-r*.9).toFixed(1)} q1 ${(-r*.45).toFixed(1)} ${(r*.35).toFixed(1)} ${(-r*.6).toFixed(1)}" stroke="#6b3f1f" stroke-width="${(r*.18).toFixed(1)}" fill="none" stroke-linecap="round"/><path d="M${(x+r*.15).toFixed(1)} ${(y-r*1.25).toFixed(1)} c${(r*.5).toFixed(1)} ${(-r*.35).toFixed(1)} ${(r*.9).toFixed(1)} 0 ${(r*.9).toFixed(1)} 0 c${(-r*.3).toFixed(1)} ${(r*.4).toFixed(1)} ${(-r*.7).toFixed(1)} ${(r*.3).toFixed(1)} ${(-r*.9).toFixed(1)} 0z" fill="#3f9e45"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${c}" stroke="rgba(10,28,110,.28)" stroke-width="1.2"/><ellipse cx="${(x-r*.35).toFixed(1)}" cy="${(y-r*.35).toFixed(1)}" rx="${(r*.28).toFixed(1)}" ry="${(r*.2).toFixed(1)}" fill="#fff" opacity=".7"/></g>`;
+
+  const leaves=t.cnt.reduce((a,b)=>a+b,0),R=(34+Math.min(leaves,12)*2.2)*sc,th=(70+Math.min(leaves,12)*2)*sc,cy=y-th;
+  let o=`<g class="t" tabindex="0" role="button" data-k="${k}" aria-label="${esc(t.name)}"><ellipse cx="${x}" cy="${y+3}" rx="${R*.8}" ry="${6*sc}" fill="rgba(10,28,110,.15)"/>`;
+  for(let j=0;j<t.roots*2;j++){const a=(j%2?1:-1)*(0.4+j*0.18);o+=`<path d="M${x} ${y} q${(Math.sin(a)*14*sc).toFixed(1)} ${(6*sc).toFixed(1)} ${(Math.sin(a)*(20+t.roots*4)*sc).toFixed(1)} ${(4*sc).toFixed(1)}" stroke="#7a4a2a" stroke-width="${3*sc}" fill="none" stroke-linecap="round"/>`}
+  o+=`<path d="M${x-7*sc} ${y} C${x-5*sc} ${y-th*.5} ${x-4*sc} ${cy+R*.4} ${x-2*sc} ${cy} L${x+2*sc} ${cy} C${x+4*sc} ${cy+R*.4} ${x+5*sc} ${y-th*.5} ${x+7*sc} ${y}Z" fill="#7a4a2a"/>`;
+  [[0,0,1],[-.6,.2,.72],[.6,.18,.72],[-.3,-.5,.7],[.34,-.48,.7]].forEach(([dx,dy,r],j)=>o+=`<circle cx="${(x+dx*R).toFixed(1)}" cy="${(cy+dy*R).toFixed(1)}" r="${(r*R*.72).toFixed(1)}" fill="${j%2?"#5bbf52":"#4caf4a"}"/>`);
+  t.cnt.forEach((m,i)=>{for(let j=0;j<Math.min(m,6);j++){const a=rnd()*6.283,d=Math.sqrt(rnd())*R*.8,lx=x+Math.cos(a)*d,ly=cy+Math.sin(a)*d*.8,z=11*sc;
+    rnd();o+=fruit(lx,ly,GD[i].c,6*sc)}});
+  return o+`<text class="lbl" x="${x}" y="${y+20*sc+8}" text-anchor="middle" font-size="${Math.max(12,15*sc).toFixed(0)}" font-weight="600" fill="#0a1c6e" style="paint-order:stroke;stroke:#e8f7da;stroke-width:4px">${esc(t.name.slice(0,18))}</text></g>`}
+function gdraw(){
+  const W=gfig.clientWidth,H=gfig.clientHeight;if(!W||!H)return;
+  const G=Math.round(H*0.3);let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  let o=`<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ccf6f"/><stop offset="1" stop-color="#5fb34f"/></linearGradient><radialGradient id="gsun"><stop offset="0" stop-color="#fff7c2"/><stop offset=".55" stop-color="#ffd76a"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>`;
+  o+=`<circle cx="${W*0.88}" cy="${H*0.1}" r="${Math.min(H*0.12,90)}" fill="url(#gsun)"/><circle cx="${W*0.88}" cy="${H*0.1}" r="${Math.min(H*0.05,36)}" fill="#ffe27a"/>`;
+  o+=`<path d="M0 ${G} Q${W*.25} ${G-H*.07} ${W*.5} ${G-H*.02} T${W} ${G-H*.04} V${H} H0Z" fill="#b5e39a"/><rect x="0" y="${G+H*.02}" width="${W}" height="${H}" fill="url(#gg)"/>`;
+  for(let k=0;k<Math.round(W/12);k++){const x=rnd()*W,y=G+H*.03+rnd()*(H-G);o+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)} l3 -${(6+rnd()*8).toFixed(0)} l3 ${(5+rnd()*3).toFixed(0)}" stroke="#4fa846" stroke-width="2" fill="none" opacity=".7"/>`}
+  const used=new Set(),units=[];
+  const tu=[];teams.forEach((tm,j)=>{const mem=[];tm.members.forEach(nm=>{const i=trees.findIndex((t,k)=>!used.has(k)&&t.name.toLowerCase()===nm.toLowerCase());if(i>=0){used.add(i);mem.push(i)}});tu.push({j,mem})});
+  trees.forEach((t,k)=>{if(!used.has(k))units.push({k})});units.push(...tu);
+  const n=units.length;
+  if(n){const R=Math.max(1,Math.ceil(Math.sqrt(n*H/W*1.6))),per=Math.ceil(n/R),top=G+H*.14,bot=H*0.93;
+    for(let r=0;r<R;r++)for(let c=0;c<per;c++){const u=units[r*per+c];if(!u)break;
+      const cnt=Math.min(per,n-r*per),sc=Math.min(1.6,(0.8+0.6*(R>1?r/(R-1):1))*Math.min(1.2,7/per+0.45))*Math.min(1,W/900+0.35),
+        x=W*((c+0.5+(r%2?0.25:-0.1))/cnt)*0.94+W*0.03,y=R>1?top+(bot-top)*r/(R-1):bot-H*0.08;
+      if(u.k!==undefined){o+=gtree(u.k,trees[u.k],x,y,sc,rnd);continue}
+      const M=u.mem.length,sw=Math.min(W*0.94/cnt*0.44,78*sc);
+      o+=gteam(u.j,teams[u.j],x,y-8*sc,sc*1.05);
+      u.mem.forEach((k,i)=>{const a=M>1?-1+2*i/(M-1):0;o+=gtree(k,trees[k],x+a*sw,y+(1-Math.abs(a)*.6)*16*sc,sc*0.58,rnd)})}}
+  gsvg.setAttribute("viewBox",`0 0 ${W} ${H}`);gsvg.innerHTML=o}
+function gteam(j,tm,x,y,sc){const R=46*sc,th=96*sc,cy=y-th;
+  let o=`<g class="t" tabindex="0" role="button" data-team="${j}" aria-label="${esc(tm.name)}"><ellipse cx="${x}" cy="${y+3}" rx="${R}" ry="${7*sc}" fill="rgba(10,28,110,.15)"/>`;
+  o+=`<path d="M${x-9*sc} ${y} C${x-7*sc} ${y-th*.5} ${x-5*sc} ${cy+R*.4} ${x-3*sc} ${cy} L${x+3*sc} ${cy} C${x+5*sc} ${cy+R*.4} ${x+7*sc} ${y-th*.5} ${x+9*sc} ${y}Z" fill="#6b3f1f"/>`;
+  [[0,0,1],[-.62,.2,.74],[.62,.18,.74],[-.32,-.52,.72],[.34,-.5,.72],[0,.42,.66]].forEach(([dx,dy,r],i)=>o+=`<circle cx="${(x+dx*R).toFixed(1)}" cy="${(cy+dy*R).toFixed(1)}" r="${(r*R*.74).toFixed(1)}" fill="${i%2?"#3f9e45":"#2f8a3c"}"/>`);
+  const nm=tm.name.slice(0,22),bw=Math.max(60,nm.length*7.5*sc+20);
+  const by=cy-R*1.15-24*sc;o+=`<rect x="${x-bw/2}" y="${by}" width="${bw}" height="${22*sc}" rx="5" fill="#fff6d6" stroke="#6b3f1f" stroke-width="2"/><text x="${x}" y="${by+15*sc}" text-anchor="middle" font-size="${(13*sc).toFixed(0)}" font-weight="800" fill="#0a1c6e">${esc(nm)}</text></g>`;
+  return o}
+function gshowTeam(j){const tm=teams[j];if(!tm)return;gsel=-1;
+  gq.innerHTML=`<button id="gx">Đóng</button><p class="nm"></p><p class="s"></p><p class="meta"></p>`;
+  gq.querySelector(".nm").textContent=tm.name+" · "+tm.members.length+" thành viên";
+  gq.querySelector(".s").textContent=tm.hmw||"…";
+  gq.querySelector(".meta").textContent=[tm.roles&&("Bộ phận: "+tm.roles),tm.time&&("Cam kết: "+tm.time),tm.benefit&&("Chia lợi ích: "+tm.benefit),tm.fail&&("Nếu chưa thành công: "+tm.fail)].filter(Boolean).join(" · ");
+  gq.hidden=false}
+function gshow(k){gsel=k;const t=trees[k];if(!t){gq.hidden=true;return}
+  gq.innerHTML=`<button id="gx">Đóng</button><p class="nm"></p><p class="s"></p><p class="meta"></p>`;
+  gq.querySelector(".nm").textContent=t.name;
+  gq.querySelector(".s").textContent=`Nếu giải pháp của mình thành công, ${t.why||"…"}`;
+  gq.querySelector(".meta").textContent=[t.prob&&("Vấn đề: "+t.prob),t.obs&&("Quan sát: "+t.obs),t.who&&("Liên quan đến: "+t.who),t.time&&("Theo đuổi: "+t.time)].filter(Boolean).join(" · ");
+  gq.hidden=false}
+gsvg.addEventListener("click",e=>{const g=e.target.closest(".t");if(!g)return;if(g.dataset.team!==undefined)gshowTeam(+g.dataset.team);else gshow(+g.dataset.k)});
+gsvg.addEventListener("keydown",e=>{const g=e.target.closest(".t");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(g.dataset.team!==undefined)gshowTeam(+g.dataset.team);else gshow(+g.dataset.k)}});
+gq.addEventListener("click",e=>{if(e.target.id==="gx"){gq.hidden=true;gsel=-1}});
+const gro=new ResizeObserver(gdraw);gro.observe(gfig);
+function gset(rows){trees=gparse(rows);gstats();gdraw();gmsg.hidden=!!trees.length;gmsg.textContent=trees.length?"":"Vườn đang chờ cây đầu tiên. Khi các bạn bấm Gửi ở cuối trò chơi, cây sẽ mọc ở đây.";if(gsel>=0)gshow(gsel)}
+const gst=t=>document.getElementById("gst").textContent=t;
+function gload2(){if(!CFG.csv2)return;
+  fetch(CFG.csv2+(CFG.csv2.includes("?")?"&":"?")+"t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+    teams=csvRows(t).slice(1).filter(r=>String(r[1]||"").trim()).map(r=>({name:String(r[1]).trim(),hmw:String(r[2]||""),members:String(r[3]||"").split(";").map(x=>x.replace(/\(.*?\)/g,"").trim()).filter(Boolean),roles:String(r[4]||""),time:String(r[5]||""),benefit:String(r[6]||""),fail:String(r[7]||"")}));gstats();gdraw()}).catch(()=>{})}
+function gload(){gload2();
+  if(!CFG.csv){gset([]);gst("Vườn chung chưa nối dữ liệu.");return}
+  fetch(CFG.csv+(CFG.csv.includes("?")?"&":"?")+"t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()})
+    .then(t=>{gset(csvRows(t).slice(1));gst("Cập nhật lúc "+new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+" · tự làm mới mỗi 15 giây")})
+    .catch(()=>gst("Chưa tải được vườn, sẽ thử lại sau 15 giây."))}
+function route(){const h=location.hash,g=h==="#vuon";
+  const want=h==="#doi"?(S.tv||"team1"):h==="#cay"?(S.g1v&&isG1(S.g1v)?S.g1v:"intro"):h==="#ra"?"out":h==="#vuon"?null:"home";
+  if(want&&S.v!==want){if(want==="team1"&&S.name&&!S.T.mem[0].n)S.T.mem[0].n=S.name;if(want.startsWith("team")&&!S.T.prob)S.T.prob=probText();S.v=want;save();render()}
+  document.getElementById("garden").hidden=!g;document.getElementById("mine").hidden=g;tabs(g);
+  clearInterval(timer);if(g){gload();timer=setInterval(()=>{if(!document.hidden)gload()},15000);requestAnimationFrame(gdraw)}}
+addEventListener("hashchange",route);route();
+render();
+
+}
+</script>
